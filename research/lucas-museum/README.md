@@ -73,3 +73,35 @@ Confidence: **A** = stated in more than one source or in a drawing, **B** = one 
 - Trace the building footprint from the 2017 site plan (the two lobes are visible) and the 2017 1st-floor plan, once scaled.
 - Find the 2017 2nd-floor and 4th/5th-floor plans in full size (item 1 has them; the downloads are small). `Lucas-plan-2nd-2017.jpg` and `Lucas-plan-4th-2017.jpg` are the largest.
 - Confirm the number of trees and the garage capacity from a primary document.
+
+## Working dimensions (scale A) and conflicts logged
+
+Working scale A: 185 ft per 40 px. The 185 ft arch is taken to span the plaza, which is about 40 px wide on the 2017 plan. This is an estimate, not a drawn scale. The 2017 plan has no scale bar, and the floor-plan dimensions are not legible.
+
+| Element (2017 plan) | Plan size | Working size (scale A) | Check against | Result |
+|---|---|---|---|---|
+| Park strip, Vermont to Bill Robertson Ln | 165 x 1,110 px | about 760 x 5,100 ft (about 89 ac) | 160 ac park (Wikipedia) | **conflict**: about 45% low |
+| Dashed site block | 140 x 400 px | about 650 x 1,850 ft (about 27 ac) | 11 ac site (ArchDaily) | **conflict**: about 2.5x high |
+| Building overall width | 110 px | about 510 ft | none | not checked |
+| Upper lobe | 80 px wide | about 370 ft wide | none | not checked |
+| Building height in plan (both lobes + neck) | 233 px | about 1,080 ft | none | not checked |
+| Traced building mass | about 13,000 px² | about 275,000 sf at one level | about 60,000 sf per level (300,000 sf, five storeys) | **conflict**: about 4x high if one level, so the traced mass probably includes landscape or roof terraces |
+| Plaza width | 40 px | 185 ft (the anchor, by assumption) | ArchDaily 185 ft span | assumed, not measured |
+
+### Conflicts, most serious first
+
+1. The 11-acre site and the 2017 dashed block cannot both be right at scale A. Either the block includes parks and gardens, or the scale is wrong. Resolve with the case file (CPC-2016-4121-GPA-SP-SPP) or ZIMAS parcel data.
+2. The traced building mass is too large for 300,000 sq ft over five storeys at scale A. Either the mass includes landscape, or the scale is too large.
+3. The park strip is about 89 acres at scale A, not 160. The strip may not cover the whole park.
+4. Tree count (200 vs 300) and garage size (2,425 spaces in 2018, unconfirmed) are still open.
+5. Street number, 3800 vs 3900 S Vermont.
+
+### What was tried and failed
+- OpenStreetMap tiles return 403 (the tile usage policy blocks this client). Overpass returns a proxy tunnel error. Overlays against OSM were not possible.
+- The LA City Planning case is CPC-2016-4121-GPA-SP-SPP (Park department board reports, via web search). The planning portal listing page did not link to the Lucas case file.
+- ZIMAS is reachable (zimas.lacity.org returns 200) but it is an interactive app; parcel data was not pulled.
+- Allowed now for this environment: planning.lacity.gov, zimas.lacity.org, overpass-api.de, tile.openstreetmap.org (the last two blocked as above).
+
+### Next steps
+- Pull the parcel for 3900 S Vermont from ZIMAS, if its data can be read, to check the site area.
+- Find the EIR site plan, which should be dimensioned.
