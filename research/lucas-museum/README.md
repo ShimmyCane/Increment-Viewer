@@ -96,6 +96,30 @@ Working scale A: 185 ft per 40 px. The 185 ft arch is taken to span the plaza, w
 4. Tree count (200 vs 300) and garage size (2,425 spaces in 2018, unconfirmed) are still open.
 5. Street number, 3800 vs 3900 S Vermont.
 
+### Scale check from the soccer field (added)
+The 2017 plan draws a full-size soccer pitch in the south park (the relocated Soboroff field). Its pitch lines were measured by eye on a 4x enlargement, so each value is about +/-3%:
+
+| Pitch marking | Plan size | Real size (FIFA range midpoint) | Implied scale |
+|---|---|---|---|
+| Pitch width (touchlines) | about 101 px | 68 m, 223 ft | 2.2 ft/px |
+| Pitch length (goal lines) | about 147 px | 105 m, 344 ft | 2.3 ft/px |
+| Centre circle diameter | about 26 px | 18.3 m, 60 ft | 2.3 ft/px |
+| Penalty area width | about 55 px | 40.3 m, 132 ft | 2.4 ft/px |
+
+Scale B, from the field: **about 2.3 ft/px (0.70 m/px)**. Scale A (4.6 ft/px) is about twice that. The field check is more reliable than scale A, because it uses standard markings rather than an assumed arch width.
+
+Effect on the working table (scale B):
+- **Traced building mass**: about 13,000 px² x 5.3 ft²/px² = about 69,000 sf at one level. That is close to the 60,000 sf per level (300,000 sf over five storeys). **The earlier 4x conflict goes away at scale B.**
+- **Upper lobe**: 80 px wide, about 185 ft. That matches the 185 ft arch span in item 3. Possibly the 185 ft figure describes the lobe, not the plaza. Unverified.
+- **Dashed site block**: 140 x 400 px, about 320 x 920 ft, about 6.8 ac. The published site is 11 ac, so this is now about 40% low (block outline is hand-drawn, so +/-20%).
+- **Park strip**: about 380 x 2,550 ft, about 22 ac. The 160 ac figure (item 6) covers all of Exposition Park, including the museums and Coliseum, so the strip is not a valid check against it. The earlier "park 45% low" conflict should be dropped.
+- **Building overall length** (both lobes, north-south): about 540 ft. Not checked against another source.
+
+The V2 and V3 viewer labels still use scale A. They have not been regenerated.
+
+### Street elevation (added)
+`make_lucas_elevation.py` writes `renders/lucas_elevation/elev01.svg`, a schematic street elevation traced by eye from `images/plans/Lucas-rendering-1.jpg`. Anchors: the 185 ft arch span (canopy opening) and the 115 ft roof. The right end of the silhouette is clamped to the roof height, because it rises in the rendering only because it is nearer the camera. Perspective is not corrected. The storey lines are assumed at 23 ft. The rendering does not show which side of the building it faces, so the elevation is labelled as a street elevation, not west or east.
+
 ### What was tried and failed
 - OpenStreetMap tiles return 403 (the tile usage policy blocks this client). Overpass returns a proxy tunnel error. Overlays against OSM were not possible.
 - The LA City Planning case is CPC-2016-4121-GPA-SP-SPP (Park department board reports, via web search). The planning portal listing page did not link to the Lucas case file.
